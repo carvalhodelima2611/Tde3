@@ -1,0 +1,10 @@
+for i in range(m):
+        f_wb = sigmoid(np.dot(X[i], w) + b)
+        dj_db_i = f_wb - y[i]
+        dj_db += dj_db_i
+        for j in range(n):
+            dj_dw_ij = (f_wb - y[i]) * X[i, j]
+            dj_dw[j] += dj_dw_ij
+
+    dj_dw = dj_dw / m
+    dj_db = dj_db / m
